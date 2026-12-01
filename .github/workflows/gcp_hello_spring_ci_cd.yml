@@ -89,8 +89,15 @@ jobs:
               gcloud container clusters get-credentials ${{ secrets.GCP_CLUSTER_NAME }} \
                 --region ${{ secrets.GCP_REGION }}
       
-          # - name: Verify connection
-          #   run: kubectl get nodes
+          - name: Verify connection
+            run: |
+              kubectl get nodes
+          - name: Verify feedback
+            run: |
+              gcloud feedback
+          - name: Verify diagnostics
+            run: |
+              gcloud info --run-diagnostics
 
           - name: Deploy to GKE (Google Kubernetes Engine)
             run: kubectl apply -f k8s/gcp/app1-hello
