@@ -78,6 +78,11 @@ jobs:
             with:
               credentials_json: ${{ secrets.GCP_SA_KEY }}
 
+          - name: Extract service account email
+            env:
+              GCP_SA_KEY: ${{ secrets.GCP_SA_KEY }}
+            run: echo "$GCP_SA_KEY" | jq -r '.client_email' > /tmp/gcp-sa-email.txt
+
           - name: Setup gcloud CLI
             uses: 'google-github-actions/setup-gcloud@v3'
 
