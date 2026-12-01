@@ -3,7 +3,7 @@ kind: Deployment
 metadata:
   name: app1-hello
 spec:
-  replicas: 2
+  replicas: 1
   selector:
     matchLabels:
       app: app1-hello
@@ -15,6 +15,13 @@ spec:
       containers:
         - name: app1-hello
           image: rushipatildocker/hello-spring
+          resources:
+            limits:
+              memory: "512Mi"
+              cpu: "500m"
+            requests:
+              memory: "256Mi"
+              cpu: "250m"            
           env:
             - name: ENV_VALUE
               value: "Hello from app.yaml"
