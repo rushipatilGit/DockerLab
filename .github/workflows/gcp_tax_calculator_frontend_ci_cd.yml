@@ -76,8 +76,8 @@ jobs:
           - name: Get GKE Credentials
             uses: google-github-actions/get-gke-credentials@v3
             with:
-              cluster_name: ${{ secrets.GCP_MICROSERVICE_CLUSTER_NAME }}
-              location: ${{ secrets.GCP_REGION }}
+              cluster_name: ${{secrets.GCP_MICROSERVICE_CLUSTER_NAME }}
+              location: ${{ secrets.GCP_REGION_MICROSERVICE }}
 
           - name: Verify connection
             run: kubectl get nodes
