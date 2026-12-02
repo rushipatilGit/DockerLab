@@ -1,4 +1,4 @@
-name: Tax Calculator Spring CI/CD to AWS EKS
+name: Tax Calculator Spring CI/CD to GCP GKE
 
 on:
   # push

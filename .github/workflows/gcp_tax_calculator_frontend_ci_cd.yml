@@ -1,4 +1,4 @@
-name: Tax Calculator Frontend CI/CD to AWS EKS
+name: Tax Calculator Frontend CI/CD to GCP GKE
 
 on:
   # push
